@@ -117,42 +117,33 @@
     if(e.key==="ArrowRight"||e.key.toLowerCase()==="d")keys.right=false;
     if(e.key===" ")keys.fire=false;
   });
-  // Left virtual joystick: horizontal displacement controls cucumber speed/direction.
-  const joystickZone=document.getElementById("joystickZone");
-  const joystickKnob=document.getElementById("joystickKnob");
-  let joystickPointer=null;
-  const joystickRadius=28;
-  function updateJoystick(ev){
-    const rect=joystickZone.getBoundingClientRect();
-    const centerX=rect.left+rect.width/2;
-    const dx=Math.max(-joystickRadius,Math.min(joystickRadius,ev.clientX-centerX));
-    const normalized=dx/joystickRadius;
-    keys.left=normalized < -0.12;
-    keys.right=normalized > 0.12;
-    joystickKnob.style.transform=`translate(${dx}px, 0px)`;
+  // Left touch zone: drag your finger horizontally to position the cucumber.
+  const movePad=document.getElementById("movePad");
+  let movePointer=null;
+  function moveFromTouch(ev){
+    const rect=movePad.getBoundingClientRect();
+    const ratio=Math.max(0,Math.min(1,(ev.clientX-rect.left)/rect.width));
+    player.x=28+ratio*(W-56);
   }
-  function resetJoystick(){
-    joystickPointer=null;keys.left=false;keys.right=false;
-    joystickKnob.style.transform="translate(0px, 0px)";
-  }
-  joystickZone.addEventListener("pointerdown",ev=>{
-    ev.preventDefault();joystickPointer=ev.pointerId;
-    joystickZone.setPointerCapture(ev.pointerId);updateJoystick(ev);
+  movePad.addEventListener("pointerdown",ev=>{
+    ev.preventDefault();
+    movePointer=ev.pointerId;
+    movePad.setPointerCapture(ev.pointerId);
+    moveFromTouch(ev);
   });
-  joystickZone.addEventListener("pointermove",ev=>{
-    if(joystickPointer===ev.pointerId){ev.preventDefault();updateJoystick(ev);}
+  movePad.addEventListener("pointermove",ev=>{
+    if(movePointer===ev.pointerId){ev.preventDefault();moveFromTouch(ev);}
   });
-  joystickZone.addEventListener("pointerup",ev=>{
-    if(joystickPointer===ev.pointerId)resetJoystick();
-  });
-  joystickZone.addEventListener("pointercancel",resetJoystick);
-  joystickZone.addEventListener("lostpointercapture",resetJoystick);
+  const releaseMove=ev=>{if(movePointer===ev.pointerId)movePointer=null;};
+  movePad.addEventListener("pointerup",releaseMove);
+  movePad.addEventListener("pointercancel",releaseMove);
 
   // Right touch zone: hold for continuous orange laser fire.
   const firePad=document.getElementById("fireBtn");
   const stopFire=()=>{keys.fire=false;};
   firePad.addEventListener("pointerdown",ev=>{
-    ev.preventDefault();keys.fire=true;firePad.setPointerCapture(ev.pointerId);
+    ev.preventDefault();keys.fire=true;
+    firePad.setPointerCapture(ev.pointerId);
   });
   firePad.addEventListener("pointerup",ev=>{ev.preventDefault();stopFire();});
   firePad.addEventListener("pointercancel",stopFire);

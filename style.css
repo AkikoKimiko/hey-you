@@ -43,12 +43,11 @@ h2{font-size:clamp(48px,12vw,92px);color:#fff;text-shadow:3px 3px 0 var(--pink)}
 .game-overlay p,.game-over p{max-width:330px;color:#d7c6f5;font-size:12px;line-height:1.7}
 .hidden{display:none!important}
 .touch-controls{width:min(100%,760px);display:grid;grid-template-columns:1fr 1fr;gap:12px;touch-action:none;user-select:none;-webkit-user-select:none}
-.joystick-zone{min-width:0;min-height:130px;border:2px solid #a477ff;border-radius:14px;background:linear-gradient(145deg,#302052,#21143c);box-shadow:4px 4px 0 #ff4ca6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;touch-action:none;user-select:none;-webkit-user-select:none}
-.joystick-base{width:88px;height:88px;border-radius:50%;border:2px solid #a98aff;background:radial-gradient(circle at 35% 30%,#50347b,#17102d 72%);box-shadow:inset 0 4px 12px #0009,0 0 15px #8e5bff33;display:flex;align-items:center;justify-content:center;touch-action:none}
-.joystick-knob{width:42px;height:42px;border-radius:50%;border:2px solid #e1d3ff;background:radial-gradient(circle at 35% 28%,#c9b2ff,#7044b8 72%);box-shadow:0 4px 8px #0008;transform:translate(0,0);pointer-events:none}
+.touch-controls button{min-width:0;min-height:104px;border:2px solid #a477ff;color:#fff;font-weight:bold;box-shadow:4px 4px 0 #ff4ca6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:none;user-select:none;-webkit-user-select:none}
+.touch-controls .move-pad{background:linear-gradient(145deg,#302052,#21143c)}
+.touch-controls .fire-pad{background:linear-gradient(145deg,#ffad42,#ff7a18);color:#24102c;border-color:#ffd08b;box-shadow:4px 4px 0 #a447ff}
 .control-label{font-family:'VT323',monospace;font-size:clamp(22px,5vw,30px);letter-spacing:.08em}
-.fire-pad{min-width:0;min-height:130px;border:2px solid #ffd08b;border-radius:14px;background:linear-gradient(145deg,#ffad42,#ff7a18);color:#24102c;box-shadow:4px 4px 0 #a447ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;touch-action:none;user-select:none;-webkit-user-select:none}
-.fire-symbol{font-size:clamp(34px,8vw,48px);line-height:1}
+.move-arrows,.fire-symbol{font-size:clamp(30px,7vw,42px);line-height:1}
 .control-sub{font-size:9px;letter-spacing:.12em;opacity:.8}
 .touch-controls button:active{filter:brightness(1.2);transform:translate(2px,2px);box-shadow:2px 2px 0 #ff4ca6}
 .control-hint{font-size:10px;line-height:1.6;text-align:center;color:#a99abb;margin:0}
