@@ -117,14 +117,37 @@
     if(e.key==="ArrowRight"||e.key.toLowerCase()==="d")keys.right=false;
     if(e.key===" ")keys.fire=false;
   });
-  function bindHold(id,key){
-    const el=document.getElementById(id);
-    const on=ev=>{ev.preventDefault();keys[key]=true;};
-    const off=ev=>{ev.preventDefault();keys[key]=false;};
-    el.addEventListener("pointerdown",on);el.addEventListener("pointerup",off);
-    el.addEventListener("pointerleave",off);el.addEventListener("pointercancel",off);
+  // Left touch zone: drag your finger horizontally to position the cucumber.
+  const movePad=document.getElementById("movePad");
+  let movePointer=null;
+  function moveFromTouch(ev){
+    const rect=movePad.getBoundingClientRect();
+    const ratio=Math.max(0,Math.min(1,(ev.clientX-rect.left)/rect.width));
+    player.x=28+ratio*(W-56);
   }
-  bindHold("leftBtn","left");bindHold("rightBtn","right");bindHold("fireBtn","fire");
+  movePad.addEventListener("pointerdown",ev=>{
+    ev.preventDefault();
+    movePointer=ev.pointerId;
+    movePad.setPointerCapture(ev.pointerId);
+    moveFromTouch(ev);
+  });
+  movePad.addEventListener("pointermove",ev=>{
+    if(movePointer===ev.pointerId){ev.preventDefault();moveFromTouch(ev);}
+  });
+  const releaseMove=ev=>{if(movePointer===ev.pointerId)movePointer=null;};
+  movePad.addEventListener("pointerup",releaseMove);
+  movePad.addEventListener("pointercancel",releaseMove);
+
+  // Right touch zone: hold for continuous orange laser fire.
+  const firePad=document.getElementById("fireBtn");
+  const stopFire=()=>{keys.fire=false;};
+  firePad.addEventListener("pointerdown",ev=>{
+    ev.preventDefault();keys.fire=true;
+    firePad.setPointerCapture(ev.pointerId);
+  });
+  firePad.addEventListener("pointerup",ev=>{ev.preventDefault();stopFire();});
+  firePad.addEventListener("pointercancel",stopFire);
+  firePad.addEventListener("lostpointercapture",stopFire);
   resize();
 
   function makeConfetti(){
